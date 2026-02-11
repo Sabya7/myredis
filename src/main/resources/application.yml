@@ -1,0 +1,32 @@
+myredis:
+  server:
+    port: 6379
+    host: localhost
+    tcp-backlog: 511
+    timeout: 0
+  
+  database:
+    count: 16
+  
+  memory:
+    max-memory: 0  # 0 = unlimited
+    max-memory-policy: noeviction
+    max-memory-samples: 5
+  
+  persistence:
+    enabled: false
+    rdb:
+      enabled: false
+      filename: dump.rdb
+      dir: ./
+    aof:
+      enabled: false
+      filename: appendonly.aof
+      appendfsync: everysec
+  
+  replication:
+    enabled: false
+    role: master  # master or replica
+  
+  logging:
+    level: INFO
